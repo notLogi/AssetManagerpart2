@@ -39,10 +39,10 @@ public class Vehicle extends Asset{
     @Override
     public double getValue(){
         double totalCost;
-        if(year >= 0 && year <= 3) totalCost = super.getValue() - (super.getValue() * 0.03) * getYear();
-        else if(year >= 4 && year <= 6) totalCost = super.getValue() - (super.getValue() * 0.06) * getYear();
-        else if(year >= 7 && year <= 10) totalCost = super.getValue() - (super.getValue() * 0.08) * getYear();
-        else totalCost = super.getValue() - 1000;
+        if(year >= 0 && year <= 3) totalCost = getOriginalCost() - (getOriginalCost() * 0.03) * getYear();
+        else if(year >= 4 && year <= 6) totalCost = getOriginalCost() - (getOriginalCost() * 0.06) * getYear();
+        else if(year >= 7 && year <= 10) totalCost = getOriginalCost() - (getOriginalCost() * 0.08) * getYear();
+        else totalCost = getOriginalCost() - 1000;
         if(getMakeModel().equalsIgnoreCase("Honda") || getMakeModel().equalsIgnoreCase("Toyota")){
             return totalCost;
         }
